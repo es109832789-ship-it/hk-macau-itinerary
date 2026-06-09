@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HK & Macau Itinerary Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Hong Kong & Macau Trip Planner</p>
+          <h1>Build your route one nearby stop at a time.</h1>
+          <p>
+            Pick a place, choose the next nearby option, and keep shaping your
+            travel day until the plan feels right.
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="Trip snapshot">
+          <span class="status-pill">Free static website</span>
+          <div>
+            <strong id="routeCount">0</strong>
+            <span>stops selected</span>
+          </div>
+          <div>
+            <strong id="tripPace">Balanced</strong>
+            <span>current pace</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="controls">
+          <div class="panel">
+            <h2>Start Here</h2>
+            <label for="startSelect">Choose your first stop</label>
+            <select id="startSelect"></select>
+
+            <div class="field-grid">
+              <label>
+                Region
+                <select id="regionFilter">
+                  <option value="all">HK + Macau</option>
+                  <option value="Hong Kong">Hong Kong</option>
+                  <option value="Macau">Macau</option>
+                </select>
+              </label>
+              <label>
+                Mood
+                <select id="moodFilter">
+                  <option value="all">Any</option>
+                  <option value="culture">Culture</option>
+                  <option value="food">Food</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="view">Views</option>
+                  <option value="nature">Nature</option>
+                </select>
+              </label>
+            </div>
+
+            <button id="addStartButton" class="primary-button">Add first stop</button>
+          </div>
+
+          <div class="panel compact">
+            <h2>Day Settings</h2>
+            <label>
+              Trip pace
+              <input id="paceRange" type="range" min="1" max="3" value="2" />
+            </label>
+            <div class="pace-labels">
+              <span>Light</span>
+              <span>Balanced</span>
+              <span>Packed</span>
+            </div>
+            <label>
+              Day note
+              <input id="dayNote" type="text" placeholder="Example: Day 1 - Kowloon" />
+            </label>
+          </div>
+        </aside>
+
+        <section class="planner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Step-by-step route</p>
+              <h2>Your Itinerary</h2>
+            </div>
+            <div class="button-row">
+              <button id="clearButton" class="ghost-button">Clear</button>
+              <button id="exportButton" class="secondary-button">Export plan</button>
+            </div>
+          </div>
+
+          <ol id="routeList" class="route-list"></ol>
+          <div id="emptyState" class="empty-state">
+            Choose your first stop to start the snaking recommendation flow.
+          </div>
+
+          <div class="section-heading recommendations-heading">
+            <div>
+              <p class="eyebrow">Nearby suggestions</p>
+              <h2>Choose Next Stop</h2>
+            </div>
+          </div>
+          <div id="recommendations" class="recommendation-grid"></div>
+        </section>
+      </section>
+
+      <section class="library">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Place library</p>
+            <h2>Explore Options</h2>
+          </div>
+          <input id="searchInput" type="search" placeholder="Search place or area" />
+        </div>
+        <div id="placeGrid" class="place-grid"></div>
+      </section>
+    </main>
+
+    <dialog id="exportDialog">
+      <div class="dialog-header">
+        <h2>Copyable Itinerary</h2>
+        <button id="closeDialogButton" class="icon-button" aria-label="Close">x</button>
+      </div>
+      <textarea id="exportText" readonly></textarea>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
